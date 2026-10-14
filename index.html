@@ -72,6 +72,11 @@
       nav { grid-template-columns: repeat(3, 1fr); }
     }
 
+    /* Stacked full-width cards (phones): center their contents to match the header */
+    @media (max-width: 719px) {
+      .card { align-items: center; text-align: center; }
+    }
+
     .card {
       display: flex;
       flex-direction: column;

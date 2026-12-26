@@ -30,6 +30,10 @@
     .recipes { --accent: #047857; --tint: #d1fae5; }
     .photos  { --accent: #b45309; --tint: #fdecd3; }
     .saujac  { --accent: #3f5f7f; --tint: #e1e9f2; }
+    .livable { --accent: #6d4aa8; --tint: #ece5f7; }
+    .where   { --accent: #2563eb; --tint: #dbeafe; }
+    .sankey  { --accent: #0e7490; --tint: #cffafe; }
+    .pdf     { --accent: #be123c; --tint: #ffe4e6; }
 
     * { box-sizing: border-box; }
 
@@ -67,9 +71,9 @@
       gap: 20px;
     }
 
-    /* Three across or one per row, never a lonely card on its own line */
+    /* Side by side or one per row, never a lonely card on its own line */
     @media (min-width: 720px) {
-      nav { grid-template-columns: repeat(3, 1fr); }
+      nav { grid-template-columns: repeat(2, 1fr); }
     }
 
     /* Stacked full-width cards (phones): center their contents to match the header */
@@ -127,6 +131,30 @@
       color: var(--accent);
     }
 
+    /* The smaller buttons below: icon on the left. With five of them, tablets get
+       two per row and a full-width last one; wide screens get three, then two. */
+    .more { margin-top: 20px; }
+
+    @media (min-width: 720px) {
+      .more .card:last-child { grid-column: 1 / -1; }
+    }
+    @media (min-width: 920px) {
+      .more { grid-template-columns: repeat(6, 1fr); }
+      .more .card { grid-column: span 2; }
+      .more .card:nth-child(n + 4) { grid-column: span 3; }
+    }
+
+    .more .card {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      text-align: left;
+    }
+
+    .more .icon { flex: none; width: 48px; height: 48px; border-radius: 14px; }
+    .more .icon svg { width: 28px; height: 28px; }
+    .more h2 { margin: 0 0 2px; font-size: 1.25rem; }
   </style>
 </head>
 
@@ -146,15 +174,6 @@
       <span class="go">recipes.swett.org →</span>
     </a>
 
-    <a class="card photos" href="https://photos.swett.org">
-      <span class="icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z"/><path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg>
-      </span>
-      <h2>Photos</h2>
-      <p>Photographs from adventures near and far.</p>
-      <span class="go">photos.swett.org →</span>
-    </a>
-
     <a class="card saujac" href="https://www.saujac.info">
       <span class="icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/><path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/></svg>
@@ -162,6 +181,58 @@
       <h2>Saujac</h2>
       <p>Places to visit within a 90-minute drive of Saujac.</p>
       <span class="go">saujac.info →</span>
+    </a>
+  </nav>
+
+  <nav class="more" aria-label="More sites">
+    <a class="card photos" href="https://photos.swett.org">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z"/><path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg>
+      </span>
+      <div>
+        <h2>Photos</h2>
+        <p>Photographs from adventures near and far.</p>
+      </div>
+    </a>
+
+    <a class="card livable" href="https://livable.swett.org">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8.161 2.58a1.875 1.875 0 0 1 1.678 0l4.993 2.498c.106.052.23.052.336 0l3.869-1.935A1.875 1.875 0 0 1 21.75 4.82v12.485c0 .71-.401 1.36-1.037 1.677l-4.875 2.437a1.875 1.875 0 0 1-1.676 0l-4.994-2.497a.375.375 0 0 0-.336 0l-3.868 1.935A1.875 1.875 0 0 1 2.25 19.18V6.695c0-.71.401-1.36 1.036-1.677l4.875-2.437ZM9 6a.75.75 0 0 1 .75.75V15a.75.75 0 0 1-1.5 0V6.75A.75.75 0 0 1 9 6Zm6.75 3a.75.75 0 0 0-1.5 0v8.25a.75.75 0 0 0 1.5 0V9Z" clip-rule="evenodd"/></svg>
+      </span>
+      <div>
+        <h2>Livable</h2>
+        <p>Filter a map to find places you'd like to live.</p>
+      </div>
+    </a>
+
+    <a class="card where" href="https://where.swett.org">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd"/></svg>
+      </span>
+      <div>
+        <h2>Where</h2>
+        <p>See where your internet connection appears to be.</p>
+      </div>
+    </a>
+
+    <a class="card sankey" href="https://sankey.swett.org">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h2.5v16H2zM19.5 3H22v9h-2.5zM19.5 15H22v6h-2.5z"/><path opacity=".55" d="M5.5 4C12 4 12 3 18.5 3v9C12 12 12 13 5.5 13zM5.5 14c6.5 0 6.5 1 13 1v6c-6.5 0-6.5-1-13-1z"/></svg>
+      </span>
+      <div>
+        <h2>Sankey</h2>
+        <p>Draw diagrams of where the money goes.</p>
+      </div>
+    </a>
+
+    <a class="card pdf" href="https://github.com/JackSwett/pdf-tool">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"/></svg>
+      </span>
+      <div>
+        <h2>PDF Tool</h2>
+        <p>A simple Windows app for merging PDFs.</p>
+      </div>
     </a>
   </nav>
 

@@ -34,6 +34,7 @@
     .where   { --accent: #2563eb; --tint: #dbeafe; }
     .sankey  { --accent: #0e7490; --tint: #cffafe; }
     .pdf     { --accent: #be123c; --tint: #ffe4e6; }
+    .chess   { --accent: #4d7c0f; --tint: #ecfccb; }
 
     * { box-sizing: border-box; }
 
@@ -131,17 +132,12 @@
       color: var(--accent);
     }
 
-    /* The smaller buttons below: icon on the left. With five of them, tablets get
-       two per row and a full-width last one; wide screens get three, then two. */
+    /* The smaller buttons below: icon on the left. Six of them fill two rows of
+       three on wide screens, and three rows of two on tablets. */
     .more { margin-top: 20px; }
 
-    @media (min-width: 720px) {
-      .more .card:last-child { grid-column: 1 / -1; }
-    }
     @media (min-width: 920px) {
-      .more { grid-template-columns: repeat(6, 1fr); }
-      .more .card { grid-column: span 2; }
-      .more .card:nth-child(n + 4) { grid-column: span 3; }
+      .more { grid-template-columns: repeat(3, 1fr); }
     }
 
     .more .card {
@@ -232,6 +228,16 @@
       <div>
         <h2>PDF Tool</h2>
         <p>Merge, rotate and resize PDFs in your browser.</p>
+      </div>
+    </a>
+
+    <a class="card chess" href="https://chess.swett.org">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a3.75 3.75 0 0 0-2.6 6.45c-.5.3-.9.8-.9 1.3 0 .55.45 1 1 1h.45c-.1 2.7-1 4.5-2.9 6.25h9.9c-1.9-1.75-2.8-3.55-2.9-6.25h.45c.55 0 1-.45 1-1 0-.5-.4-1-.9-1.3A3.75 3.75 0 0 0 12 2.500ZM6.250 19a1.250 1.250 0 0 0 0 2.500h11.500a1.250 1.250 0 0 0 0-2.500H6.250Z"/></svg>
+      </span>
+      <div>
+        <h2>Chess</h2>
+        <p>Play opponents of every level, even offline.</p>
       </div>
     </a>
   </nav>
